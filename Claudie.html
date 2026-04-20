@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Claudi - Univers Coloré</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2ecc71, #f1c40f, #e74c3c);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255,255,255,0.8);
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03) rotate(1deg);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery div {
+      background: #ddd;
+      height: 150px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gallery div:active {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255,255,255,0.8);
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #27ae60;
+      color: white;
+      cursor: pointer;
+      font-size: 1em;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .floating {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      animation: floatUp 2s forwards;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-100px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Bienvenue chez Claudi</h1>
+  <p>Un univers coloré, vivant et plein de surprises</p>
+</header>
+
+<section>
+  <div class="card">
+    <h2>Qui suis-je ?</h2>
+    <p>Je suis Claudi, passionné de cinéma, de photographie et de danse. J'adore sortir et profiter de la vie avec énergie et couleurs.</p>
+  </div>
+
+  <div class="card">
+    <h2>Mon univers</h2>
+    <p>Chez moi, c'est un joyeux mélange : cactus, plantes naturelles et artificielles, tableaux, objets insolites… un vrai monde vivant !</p>
+  </div>
+
+  <div class="card">
+    <h2>Galerie interactive</h2>
+    <div class="gallery">
+      <div onclick="boom(event)">🌵</div>
+      <div onclick="boom(event)">📷</div>
+      <div onclick="boom(event)">🎬</div>
+      <div onclick="boom(event)">💃</div>
+      <div onclick="boom(event)">🌿</div>
+      <div onclick="boom(event)">🎨</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ambiance magique</h2>
+    <p>Clique partout dans la page… il se passe des choses 😄</p>
+    <button onclick="changeColors()">Changer les couleurs</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 - Claudi</p>
+</footer>
+
+<script>
+  function changeColors() {
+    const colors = [
+      'linear-gradient(135deg, #ff9a9e, #fad0c4)',
+      'linear-gradient(135deg, #a18cd1, #fbc2eb)',
+      'linear-gradient(135deg, #f6d365, #fda085)',
+      'linear-gradient(135deg, #84fab0, #8fd3f4)'
+    ];
+
+    document.body.style.background = colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  function boom(e) {
+    for (let i = 0; i < 10; i++) {
+      const el = document.createElement('div');
+      el.className = 'floating';
+      el.innerHTML = ['🌵','✨','🎨','💃','🌿'][Math.floor(Math.random()*5)];
+      el.style.left = e.clientX + 'px';
+      el.style.top = e.clientY + 'px';
+      document.body.appendChild(el);
+
+      setTimeout(() => el.remove(), 2000);
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName !== 'BUTTON') {
+      boom(e);
+    }
+  });
+</script>
+
+</body>
+</html>
